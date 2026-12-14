@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>お金が2倍になるまでの年数</title>
+<meta name="description" content="元金と年利を入れると、複利でお金が2倍になるまでの年数を計算し、表とグラフで比べられます。">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="2倍になる年数">
+<style>
+:root{
+  --text:#1a1a1a; --sub:#555; --line:#c8c8c8; --line2:#e4e4e4; --bg:#fff; --bg2:#f5f5f5;
+  --hl:#fde3c8; --input:#fff9d6; --accent:#1f4e9c;
+  --c1:#1f4e9c; --c2:#c0392b; --c3:#2e7d32; --c4:#7b3fa0; --c5:#d4740b; --c6:#00838f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  font-size:16px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:22px;margin:4px 0 2px;font-weight:700}
+.lead{color:var(--sub);margin:0 0 16px;font-size:14px}
+h2{font-size:18px;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--text)}
+h2 small{font-weight:400;font-size:13px;color:var(--sub);margin-left:8px}
+.note{font-size:13px;color:var(--sub)}
+table{border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:6px 8px}
+th{background:var(--bg2);font-weight:700}
+input[type=number],input[type=text]{font:inherit;font-size:17px;border:1px solid #999;background:var(--input);
+  padding:6px 8px;border-radius:2px;width:100%;text-align:right}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+button{font:inherit;font-size:14px;border:1px solid #888;background:#fff;color:var(--text);padding:5px 10px;border-radius:2px;cursor:pointer}
+button:active{background:var(--bg2)}
+button.on{background:var(--text);color:#fff;border-color:var(--text)}
+
+/* 入力 */
+.inputs{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:start}
+.inputs .lbl{font-weight:700;padding-top:7px;white-space:nowrap}
+.money{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.money input{width:9em}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.rates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.rate{display:flex;flex-direction:column;gap:3px}
+.rate .key{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--sub)}
+.rate .key i{display:inline-block;width:18px;height:4px}
+.rate .box{display:flex;align-items:center;gap:4px}
+.rate .box span{font-size:15px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* 結果 */
+.res{width:100%;font-variant-numeric:tabular-nums}
+.res td{text-align:right}
+.res td:first-child,.res th{text-align:center}
+.res td.big{font-size:20px;font-weight:700}
+.res .key{display:inline-block;width:14px;height:4px;vertical-align:middle;margin-right:5px}
+.calc{font-size:13px;color:var(--sub);white-space:nowrap}
+
+/* グラフ */
+.gtools{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.gtools .grp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.gtools .grp>span{font-size:13px;color:var(--sub);margin-right:2px}
+#chart{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:4px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:20px;height:3px}
+.yearbar{display:flex;gap:10px;align-items:center;margin-top:6px}
+.yearbar input{flex:1;accent-color:var(--text)}
+.yearbar b{min-width:4.5em;text-align:right;font-size:17px}
+.readout{width:100%;margin-top:6px;font-variant-numeric:tabular-nums}
+.readout td{text-align:right;white-space:nowrap}
+.readout td:first-child{text-align:left;white-space:nowrap}
+.readout tr.done td{background:var(--hl)}
+
+/* 残高表 */
+.tablewrap{overflow:auto;max-height:70vh;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.bal{font-variant-numeric:tabular-nums;font-size:14px;width:100%}
+.bal th,.bal td{border:none;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);white-space:nowrap}
+.bal thead th{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+.bal th:first-child,.bal td:first-child{position:sticky;left:0;z-index:1;background:var(--bg2);text-align:center}
+.bal thead th:first-child{z-index:3}
+.bal td{text-align:right}
+.bal td.first{background:var(--hl);font-weight:700}
+.bal td.dbl{color:var(--sub)}
+.bal tr.cur td{outline:2px solid var(--text);outline-offset:-2px}
+
+details{border:1px solid var(--line);padding:8px 12px;margin-top:10px;background:#fff}
+details summary{cursor:pointer;font-weight:700}
+.math{font-family:"Times New Roman",serif;font-size:18px}
+.math i{font-style:italic}
+.steps p{margin:6px 0}
+footer{margin-top:36px;font-size:12px;color:var(--sub);border-top:1px solid var(--line2);padding-top:8px}
+
+@media (max-width:760px){
+  .wrap{padding:12px 12px 40px}
+  h1{font-size:19px}
+  .inputs{grid-template-columns:1fr;gap:4px}
+  .inputs .lbl{padding-top:6px}
+  .rates{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .res .calc{display:none}
+  .res td.big{font-size:18px}
+  th,td{padding:5px 6px}
+}
+@media print{
+  .actions,.gtools,.yearbar,.presets,details{display:none}
+  .tablewrap{max-height:none;overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>お金が2倍になるまで何年かかる？</h1>
+  <p class="lead">元金と年利（1年あたりの利息の割合）を入れると、複利で増やしたときに元金の2倍になるまでの年数を計算します。</p>
+
+  <h2>1. 条件を入れる<small>黄色の欄を書きかえると、すぐに計算し直します</small></h2>
+  <div class="inputs">
+    <div class="lbl">元金</div>
+    <div>
+      <div class="money"><input type="number" id="p" inputmode="numeric" min="1" step="1"><span>円</span></div>
+      <div class="presets" style="margin-top:6px">
+        <button data-p="10000">1万円</button><button data-p="100000">10万円</button><button data-p="1000000">100万円</button><button data-p="10000000">1000万円</button>
+      </div>
+    </div>
+    <div class="lbl">年利</div>
+    <div>
+      <div class="rates" id="rates"></div>
+      <div class="actions">
+        <button id="reset">はじめの値にもどす</button>
+        <button id="share">この条件のリンクをコピー</button>
+        <span class="note" id="shareMsg"></span>
+      </div>
+    </div>
+  </div>
+
+  <h2>2. 2倍になるまでの年数</h2>
+  <table class="res">
+    <thead><tr><th>年利</th><th>計算した年数<br><span class="note">log<sub>10</sub>2 ÷ log<sub>10</sub>(1+年利)</span></th><th>2倍をこえる年<br><span class="note">（切り上げ）</span></th><th>72の法則<br><span class="note">72 ÷ 年利(%)</span></th></tr></thead>
+    <tbody id="resBody"></tbody>
+  </table>
+  <details>
+    <summary>なぜこの式で年数がわかるの？</summary>
+    <div class="steps">
+      <p>元金を <span class="math"><i>A</i></span> 円、年利を <span class="math"><i>r</i></span>（例：3% なら 0.03）とすると、<span class="math"><i>n</i></span> 年後の金額は</p>
+      <p class="math" style="text-align:center"><i>A</i> (1 + <i>r</i>)<sup><i>n</i></sup></p>
+      <p>これが元金の2倍になるのは</p>
+      <p class="math" style="text-align:center"><i>A</i> (1 + <i>r</i>)<sup><i>n</i></sup> = 2<i>A</i> &nbsp;より&nbsp; (1 + <i>r</i>)<sup><i>n</i></sup> = 2</p>
+      <p>両辺の常用対数をとると</p>
+      <p class="math" style="text-align:center"><i>n</i> log<sub>10</sub>(1 + <i>r</i>) = log<sub>10</sub>2 &nbsp;より&nbsp; <i>n</i> = log<sub>10</sub>2 ÷ log<sub>10</sub>(1 + <i>r</i>)</p>
+      <p>利息は1年ごとにつくので、答えの年数は切り上げます。元金がいくらでも年数は変わりません（両辺を <span class="math"><i>A</i></span> でわって消えるため）。</p>
+      <p><b>72の法則</b>：「72 ÷ 年利(%)」で、2倍になるまでのおよその年数がわかるという目安です。年利が数%のときによく合います。</p>
+    </div>
+  </details>
+
+  <h2>3. グラフで比べる</h2>
+  <div class="gtools">
+    <div class="grp"><span>横軸</span><button data-x="20">20年</button><button data-x="50">50年</button><button data-x="100">100年</button><button data-x="150">150年</button></div>
+    <div class="grp"><span>縦軸</span><button data-y="4">元金の4倍まで</button><button data-y="0">全体</button></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <svg id="chart" viewBox="0 0 1000 560" role="img" aria-label="年数と金額のグラフ"></svg>
+  <div class="yearbar"><span class="note">年数</span><input type="range" id="yr" min="0" max="150" value="10"><b id="yrLbl">10年後</b></div>
+  <p class="note" style="margin:2px 0 0">グラフをタップ（クリック）するか、つまみを動かすと、その年の金額を下に表示します。色がついている行は2倍以上になった年利です。</p>
+  <table class="readout"><thead><tr><th>年利</th><th id="roHead">10年後の金額</th><th>元金の何倍か</th></tr></thead><tbody id="roBody"></tbody></table>
+
+  <h2>4. 毎年の金額の表<small>色がついているのが、はじめて2倍をこえた年</small></h2>
+  <div class="tablewrap" id="tw"><table class="bal"><thead id="balHead"></thead><tbody id="balBody"></tbody></table></div>
+
+  <p class="note" id="tblNote"></p>
+  <footer>金額は円未満を切り捨てて表示しています。税金や手数料は考えていません。</footer>
+</div>
+
+<script>
+(() => {
+const DEF = {p:1000000, r:[0.1,1,2,3,5,10]};
+const COLS = ['--c1','--c2','--c3','--c4','--c5','--c6'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+const MAXY = 150;
+const $ = id => document.getElementById(id);
+
+// ---------- 状態（URL → 端末に保存 → 初期値 の順で読む） ----------
+let st = load();
+let xr = 50, ymode = 4, year = 10;
+
+function load(){
+  const q = new URLSearchParams(location.search);
+  if (q.has('p') || q.has('r')){
+    const p = +q.get('p'); const r = (q.get('r')||'').split(',').map(Number);
+    return {p: p>0?p:DEF.p, r: DEF.r.map((d,i)=> isFinite(r[i]) && r[i]>=0 && q.get('r') ? r[i] : d)};
+  }
+  try{ const s = JSON.parse(localStorage.getItem('baizo')); if (s && s.p>0 && Array.isArray(s.r) && s.r.length===6) return s; }catch(e){}
+  return {p:DEF.p, r:DEF.r.slice()};
+}
+function save(){ try{ localStorage.setItem('baizo', JSON.stringify(st)); }catch(e){} }
+
+// ---------- 数の書き方 ----------
+const yen = v => Math.floor(v+1e-6).toLocaleString('ja-JP');
+function man(v){ // グラフの目盛り用
+  if (v >= 1e8) return (+(v/1e8).toPrecision(3)) + '億';
+  if (v >= 1e4) return (+(v/1e4).toPrecision(4)).toLocaleString('ja-JP') + '万';
+  return v.toLocaleString('ja-JP');
+}
+function yenLong(v){ // 読みやすい形（1234万5678円）
+  v = Math.floor(v+1e-6);
+  if (v < 1e4) return v.toLocaleString('ja-JP') + '円';
+  let s='', rest=v;
+  for (const [u,n] of [[1e12,'兆'],[1e8,'億'],[1e4,'万']]){ if (rest>=u){ const q=Math.floor(rest/u); s+=q+n; rest-=q*u; } }
+  return s + (rest? rest : '') + '円';
+}
+const pct = r => (+r.toFixed(4)) + '%';
+
+// ---------- 計算 ----------
+const bal = (r,n) => st.p * Math.pow(1 + r/100, n);
+function exact(r){ return r>0 ? Math.log10(2)/Math.log10(1+r/100) : Infinity; }
+function firstYear(r){ // 表で2倍をこえた（以上になった）最初の年
+  if (!(r>0)) return null;
+  for (let n=0;n<=MAXY;n++) if (bal(r,n) >= 2*st.p - 1e-6) return n;
+  return null;
+}
+
+// ---------- 入力欄 ----------
+function buildInputs(){
+  $('p').value = st.p;
+  $('rates').innerHTML = st.r.map((r,i)=>`
+    <label class="rate"><span class="key"><i style="background:${COLS[i]}"></i>年利 ${i+1}</span>
+    <span class="box"><input type="number" inputmode="decimal" min="0" step="0.1" data-i="${i}" value="${r}"><span>%</span></span></label>`).join('');
+  $('rates').querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{
+    const v = parseFloat(el.value);
+    if (isFinite(v) && v>=0 && v<=1000){ st.r[+el.dataset.i]=v; save(); render(); }
+  }));
+}
+$('p').addEventListener('input',()=>{ const v=parseFloat($('p').value); if (isFinite(v) && v>0){ st.p=v; save(); render(); } });
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ st.p=+b.dataset.p; $('p').value=st.p; save(); render(); });
+$('reset').onclick = ()=>{ st={p:DEF.p, r:DEF.r.slice()}; save(); history.replaceState(null,'',location.pathname); buildInputs(); render(); };
+$('share').onclick = async ()=>{
+  const url = location.origin + location.pathname + '?p=' + st.p + '&r=' + st.r.join(',');
+  try{ await navigator.clipboard.writeText(url); $('shareMsg').textContent = 'コピーしました'; }
+  catch(e){ prompt('このリンクをコピーしてください', url); }
+  setTimeout(()=>$('shareMsg').textContent='', 2500);
+};
+
+// ---------- 2. 結果 ----------
+function renderRes(){
+  const l2 = Math.log10(2);
+  $('resBody').innerHTML = st.r.map((r,i)=>{
+    const key = `<span class="key" style="background:${COLS[i]}"></span>`;
+    if (!(r>0)) return `<tr><td>${key}${pct(r)}</td><td colspan="3" style="text-align:center">年利0%では増えないので、2倍になりません</td></tr>`;
+    const e = exact(r), lg = Math.log10(1+r/100);
+    return `<tr><td>${key}${pct(r)}</td>
+      <td><span class="calc">${l2.toFixed(5)} ÷ ${lg.toPrecision(5)} ＝ </span>${e.toFixed(2)} 年</td>
+      <td class="big">${Math.ceil(e-1e-9)} 年</td>
+      <td>${(72/r).toFixed(1)} 年</td></tr>`;
+  }).join('');
+}
+
+// ---------- 3. グラフ ----------
+const SV = 'http://www.w3.org/2000/svg';
+const G = {};
+function layout(){
+  const w = Math.max(300, Math.round($('chart').getBoundingClientRect().width || 1000));
+  const sm = w < 600, fs = sm ? 12 : 15;
+  const h = Math.round(sm ? w*0.85 : Math.min(560, w*0.56));
+  Object.assign(G, {W:w, H:h, fs, L: sm?70:100, R:w-(sm?10:20), T:sm?16:20, B:h-(sm?40:50)});
+  $('chart').setAttribute('viewBox', `0 0 ${w} ${h}`);
+}
+window.addEventListener('resize', ()=>{ layout(); renderChart(); });
+function niceStep(max, n){ const raw=max/n, p=Math.pow(10,Math.floor(Math.log10(raw))); return [1,2,2.5,5,10].map(k=>k*p).find(s=>s>=raw); }
+function ymax(){
+  if (ymode>0) return st.p*ymode;
+  let m = st.p*2; st.r.forEach(r=>{ m=Math.max(m, bal(r,xr)); }); return m*1.05;
+}
+function renderChart(){
+  layout(); const svg = $('chart'), Y1 = ymax(), FS = G.fs;
+  const X = n => G.L + n/xr*(G.R-G.L);
+  const Y = v => G.B - v/Y1*(G.B-G.T);
+  let s = '';
+  // 目盛り
+  const ys = niceStep(Y1, G.W<600?5:6);
+  for (let v=0; v<=Y1+1e-6; v+=ys){
+    s += `<line x1="${G.L}" x2="${G.R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e4e4e4"/>`;
+    s += `<text x="${G.L-8}" y="${Y(v)+5}" text-anchor="end" font-size="${FS}" fill="#555">${man(v)}${v?"円":""}</text>`;
+  }
+  const xs = G.W<600 ? (xr<=20?5:xr<=50?10:xr<=100?20:30) : (xr<=20?2:xr<=50?5:xr<=100?10:15);
+  for (let n=0;n<=xr;n+=xs){
+    s += `<line x1="${X(n)}" x2="${X(n)}" y1="${G.T}" y2="${G.B}" stroke="#e4e4e4"/>`;
+    s += `<text x="${X(n)}" y="${G.B+FS+7}" text-anchor="middle" font-size="${FS}" fill="#555">${n}</text>`;
+  }
+  s += `<text x="${(G.L+G.R)/2}" y="${G.B+2*FS+14}" text-anchor="middle" font-size="${FS}" fill="#1a1a1a">年数（年）</text>`;
+  s += `<line x1="${G.L}" x2="${G.R}" y1="${G.B}" y2="${G.B}" stroke="#1a1a1a" stroke-width="1.5"/><line x1="${G.L}" x2="${G.L}" y1="${G.T}" y2="${G.B}" stroke="#1a1a1a" stroke-width="1.5"/>`;
+  // 2倍ライン
+  if (2*st.p <= Y1){
+    s += `<line x1="${G.L}" x2="${G.R}" y1="${Y(2*st.p)}" y2="${Y(2*st.p)}" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="8 6"/>`;
+    s += `<text x="${G.R-4}" y="${Y(2*st.p)+FS+6}" text-anchor="end" font-size="${FS}" font-weight="700" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke">2倍（${man(2*st.p)}円）</text>`;
+  }
+  // 曲線
+  s += `<clipPath id="cp"><rect x="${G.L}" y="${G.T-2}" width="${G.R-G.L+2}" height="${G.B-G.T+2}"/></clipPath><g clip-path="url(#cp)">`;
+  st.r.forEach((r,i)=>{
+    let d=''; const steps = 300;
+    for (let k=0;k<=steps;k++){ const n=xr*k/steps; const y=Math.max(G.T-50, Y(bal(r,n))); d += (k?'L':'M')+X(n).toFixed(1)+' '+y.toFixed(1); if (y<=G.T-50) break; }
+    s += `<path d="${d}" fill="none" stroke="${COLS[i]}" stroke-width="3"/>`;
+    const f = firstYear(r);
+    if (f!==null && f<=xr && 2*st.p<=Y1) s += `<circle cx="${X(f)}" cy="${Y(bal(r,f))}" r="5" fill="#fff" stroke="${COLS[i]}" stroke-width="2.5"/>`;
+  });
+  s += `</g>`;
+  // 読み取り線
+  if (year<=xr){
+    s += `<line x1="${X(year)}" x2="${X(year)}" y1="${G.T}" y2="${G.B}" stroke="#1a1a1a" stroke-width="1"/>`;
+    st.r.forEach((r,i)=>{ const v=bal(r,year); if (v<=Y1) s += `<circle cx="${X(year)}" cy="${Y(v)}" r="5" fill="${COLS[i]}"/>`; });
+    s += `<text x="${Math.min(X(year)+6, G.R-60)}" y="${G.T+FS+2}" font-size="${FS}" font-weight="700">${year}年後</text>`;
+  }
+  svg.innerHTML = s;
+  $('legend').innerHTML = st.r.map((r,i)=>`<span><i style="background:${COLS[i]}"></i>年利 ${pct(r)}</span>`).join('') + `<span><i style="background:repeating-linear-gradient(90deg,#1a1a1a 0 6px,transparent 6px 10px)"></i>元金の2倍</span>`;
+}
+function setYearFromPointer(ev){
+  const svg=$('chart'), rect=svg.getBoundingClientRect();
+  const x = (ev.clientX-rect.left)/rect.width*G.W;
+  const n = Math.round((x-G.L)/(G.R-G.L)*xr);
+  setYear(Math.max(0,Math.min(xr,n)));
+}
+let dragging=false;
+$('chart').addEventListener('pointerdown',e=>{ dragging=true; setYearFromPointer(e); });
+$('chart').addEventListener('pointermove',e=>{ if(dragging) setYearFromPointer(e); });
+window.addEventListener('pointerup',()=>dragging=false);
+$('yr').addEventListener('input',e=>setYear(+e.target.value));
+function setYear(n){ year=n; $('yr').value=n; if (n>xr){ xr = [20,50,100,150].find(v=>v>=n); syncBtns(); } renderChart(); renderReadout(); markRow(); }
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{ xr=+b.dataset.x; if(year>xr) year=xr; $('yr').value=year; syncBtns(); renderChart(); renderReadout(); markRow(); });
+document.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{ ymode=+b.dataset.y; syncBtns(); renderChart(); });
+function syncBtns(){
+  document.querySelectorAll('[data-x]').forEach(b=>b.classList.toggle('on', +b.dataset.x===xr));
+  document.querySelectorAll('[data-y]').forEach(b=>b.classList.toggle('on', +b.dataset.y===ymode));
+}
+function renderReadout(){
+  $('yrLbl').textContent = year + '年後';
+  $('roHead').textContent = year + '年後の金額';
+  $('roBody').innerHTML = st.r.map((r,i)=>{
+    const v=bal(r,year), done = v >= 2*st.p - 1e-6;
+    return `<tr class="${done?'done':''}"><td><span class="key" style="display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle;background:${COLS[i]}"></span>年利 ${pct(r)}</td><td>${yenLong(v)}</td><td>${(v/st.p).toFixed(2)} 倍</td></tr>`;
+  }).join('');
+}
+
+// ---------- 4. 残高表 ----------
+function renderTable(){
+  $('balHead').innerHTML = `<tr><th>年後</th>${st.r.map((r,i)=>`<th><span style="display:inline-block;width:14px;height:4px;margin-right:5px;vertical-align:middle;background:${COLS[i]}"></span>${pct(r)}</th>`).join('')}<th>2倍の金額</th></tr>`;
+  const fy = st.r.map(firstYear);
+  let h='';
+  for (let n=0;n<=MAXY;n++){
+    h += `<tr data-n="${n}"><td>${n}</td>`;
+    st.r.forEach((r,i)=>{ const v=bal(r,n); const c = fy[i]===n ? 'first' : (fy[i]!==null && n>fy[i] ? 'dbl' : ''); h += `<td class="${c}">${yen(v)}</td>`; });
+    h += `<td>${yen(2*st.p)}</td></tr>`;
+  }
+  $('balBody').innerHTML = h;
+  const far = st.r.filter((r,i)=>r>0 && fy[i]===null);
+  $('tblNote').textContent = far.length ? `年利 ${far.map(pct).join('・')} は150年では2倍にならないので、表に色がつきません（2倍になる年数は「2.」の表を見てください）。` : '';
+  markRow();
+}
+function markRow(){
+  document.querySelectorAll('#balBody tr.cur').forEach(t=>t.classList.remove('cur'));
+  const tr = document.querySelector(`#balBody tr[data-n="${year}"]`); if (tr) tr.classList.add('cur');
+}
+$('balBody').addEventListener('click',e=>{ const tr=e.target.closest('tr'); if (tr) setYear(+tr.dataset.n); });
+
+function render(){ renderRes(); renderChart(); renderReadout(); renderTable(); }
+
+buildInputs(); syncBtns(); render();
+if ('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
