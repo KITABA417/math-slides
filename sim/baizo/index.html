@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>お金が2倍になるまでの年数</title>
 <meta name="description" content="元金と年利を入れると、複利でお金が2倍になるまでの年数を計算し、表とグラフで比べられます。">
-<meta name="theme-color" content="#16243a">
+<meta name="theme-color" content="#fbfaf7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -13,178 +13,186 @@
 <meta name="apple-mobile-web-app-title" content="2倍になる年数">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
+/* 参考: Apple Human Interface Guidelines（余白と整列でまとまりを見せ、枠や箱は最小限に） */
 :root{
-  --ink:#16243a; --text:#1f2633; --sub:#5d6675; --mute:#8a919c;
-  --paper:#f4f2ec; --card:#ffffff; --line:#dcd8ce; --line2:#ebe8e1; --tint:#f8f7f3;
-  --hl:#fbe3bd; --hl-ink:#8a5200; --input:#fff7da; --input-line:#d9c98f; --accent:#24508f;
+  --bg:#fbfaf7; --text:#1c1d20; --sub:#6b6f76; --mute:#9a9ea5;
+  --sep:rgba(28,29,32,.10); --fill:#efede7; --fill2:#f5f3ee;
+  --accent:#1d4f91; --hl:#fbe6c2; --hl-ink:#8a5200; --input:#fbf2d0;
   --c1:#24508f; --c2:#c4452f; --c3:#3a7d44; --c4:#7a4e9e; --c5:#cf8410; --c6:#17878c;
-  --num:"Inter","BIZ UDPGothic",system-ui,sans-serif;
   --r:10px;
+  --font:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Yu Gothic UI","Meiryo",sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--text);
-  font-family:"BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
-  font-size:16px;line-height:1.7;letter-spacing:.01em}
-a{color:var(--accent)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.65;
+  font-feature-settings:"palt" 1;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
 
-/* ヘッダー */
-.hero{background:var(--ink);color:#fff;padding:28px 0 26px}
-.hero .in{max-width:1080px;margin:0 auto;padding:0 20px}
-.kicker{font-size:13px;letter-spacing:.12em;color:#c9d3e3;margin:0 0 6px}
-.kicker b{color:#f0c674;font-weight:700}
-h1{font-size:30px;line-height:1.35;margin:0 0 8px;font-weight:700;letter-spacing:.02em}
-.lead{color:#d5dcea;margin:0;font-size:15px;max-width:42em}
-.help{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.help a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.45);padding:6px 14px;border-radius:999px}
-.help a:hover{background:rgba(255,255,255,.1)}
-
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px 48px}
-.first{background:var(--card);border:1px solid var(--line);border-left:4px solid #f0c674;border-radius:var(--r);padding:12px 16px;margin:18px 0 0}
+.page{max-width:960px;margin:0 auto;padding:0 24px 64px}
+.hero{padding:44px 0 8px}
+.kicker{font-size:13px;font-weight:600;color:var(--sub);margin:0 0 6px;letter-spacing:.02em}
+h1{font-size:34px;line-height:1.25;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
+.lead{color:var(--sub);margin:0;font-size:16px;max-width:38em}
+.help{display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:14px;font-size:15px;font-weight:600}
+.first{background:var(--fill2);border-radius:var(--r);padding:12px 16px;margin:22px 0 0;font-size:15px}
 .first p{margin:2px 0}
 .first a{font-weight:700}
+.first button{margin-left:6px}
 
-/* セクション */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px 24px;margin-top:18px;box-shadow:0 1px 2px rgba(22,36,58,.04)}
-h2{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;font-size:20px;margin:0 0 16px;line-height:1.4}
-h2 .no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 15px var(--num);flex:none}
-h2 small{font-weight:400;font-size:13px;color:var(--sub);flex-basis:100%;padding-left:42px;margin-top:-2px}
+/* セクション：枠を使わず、余白と区切り線でまとめる */
+section{padding:44px 0 0}
+section + section{margin-top:44px;border-top:1px solid var(--sep)}
+h2{font-size:24px;line-height:1.3;margin:0 0 18px;font-weight:800;letter-spacing:-.005em}
+h2 .no{display:block;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:4px;letter-spacing:.04em}
+h2 small{display:block;font-size:14px;font-weight:400;color:var(--sub);margin-top:6px;letter-spacing:0}
 .note{font-size:13px;color:var(--sub)}
 table{border-collapse:collapse}
-th,td{padding:8px 10px}
+th,td{padding:10px 10px}
 
-/* フォーム */
-input[type=number],input[type=text]{font:500 18px var(--num);border:1px solid var(--input-line);background:var(--input);
-  padding:8px 10px;border-radius:6px;width:100%;text-align:right;color:var(--ink);transition:border-color .15s,box-shadow .15s}
-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(36,80,143,.18);background:#fffbe9}
-button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--text);padding:6px 12px;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s}
-button:hover{border-color:#b9b4a8;background:var(--tint)}
-button:active{background:var(--line2)}
-button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* フォーム（iOS の入力欄にならい、線ではなく塗りで示す） */
+input[type=number],input[type=text]{font:600 18px var(--font);font-variant-numeric:tabular-nums;border:none;background:var(--input);
+  padding:10px 12px;border-radius:var(--r);width:100%;text-align:right;color:var(--text);transition:box-shadow .15s}
+input:focus{outline:none;box-shadow:0 0 0 2px var(--accent)}
+button{font:600 14px var(--font);border:none;background:var(--fill);color:var(--text);padding:7px 14px;border-radius:var(--r);cursor:pointer;transition:background .15s}
+button:hover{background:#e6e3db}
+button:active{background:#dcd8ce}
+button.on{background:var(--text);color:#fff}
+.textbtn{background:none;color:var(--accent);padding:6px 0}
+.textbtn:hover{background:none;text-decoration:underline}
 
 /* 入力 */
-.inputs{display:grid;grid-template-columns:5em 1fr;gap:14px 16px;align-items:start}
-.inputs .lbl{font-weight:700;padding-top:9px;white-space:nowrap;color:var(--ink)}
+.inputs{display:grid;grid-template-columns:4.5em 1fr;gap:18px 18px;align-items:start}
+.inputs .lbl{font-weight:700;padding-top:10px;white-space:nowrap}
 .money{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .money input{width:11em}
-.presets{display:flex;gap:6px;flex-wrap:wrap}
-.presets button{border-radius:999px;padding:4px 14px;font-size:13px}
-.rates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.rate{display:flex;flex-direction:column;gap:4px}
-.rate .key{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);letter-spacing:.04em}
-.rate .key i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.money span{color:var(--sub)}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{padding:5px 12px;font-size:13px}
+.rates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.rate{display:flex;flex-direction:column;gap:6px}
+.rate .key{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);font-weight:600}
+.rate .key i{display:inline-block;width:8px;height:8px;border-radius:50%}
 .rate .box{display:flex;align-items:center;gap:4px}
 .rate .box span{font-size:15px;color:var(--sub)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.actions{display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.actions button{background:none;color:var(--accent);padding:4px 0;border-radius:0}
+.actions button:hover{text-decoration:underline;background:none}
 
 /* 結果 */
 .res{width:100%;font-variant-numeric:tabular-nums}
-.res thead th{font-size:13px;color:var(--sub);font-weight:700;border-bottom:2px solid var(--ink);text-align:center;vertical-align:bottom;line-height:1.5}
-.res thead th .note{font-weight:400;font-size:11px}
-.res td{text-align:right;border-bottom:1px solid var(--line2);font-family:var(--num);white-space:nowrap}
+.res thead th{font-size:12px;color:var(--sub);font-weight:600;text-align:right;vertical-align:bottom;line-height:1.5;padding-top:0;border-bottom:1px solid var(--sep)}
+.res thead th:first-child{text-align:left}
+.res thead th .note{font-weight:400;font-size:11px;color:var(--mute)}
+.res td{text-align:right;border-bottom:1px solid var(--sep);white-space:nowrap}
 .res tbody tr:last-child td{border-bottom:none}
-.res td:first-child{text-align:left;white-space:nowrap;font-weight:700;color:var(--ink)}
-.res td.big{font-size:26px;font-weight:700;color:var(--ink);white-space:nowrap;padding-right:14px}
-.res td.big small{font-size:14px;font-weight:700;margin-left:2px;font-family:"BIZ UDPGothic",sans-serif}
-.res td.bar{width:28%;padding-left:4px}
-.res td.bar span{display:block;height:10px;border-radius:5px;opacity:.85;min-width:4px}
-.res .key{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:8px}
+.res td:first-child{text-align:left;font-weight:700}
+.res td.big{font-size:24px;font-weight:800;padding-right:14px;letter-spacing:-.01em}
+.res td.big small{font-size:13px;font-weight:700;margin-left:2px;color:var(--sub)}
+.res td.bar{width:26%;padding-left:2px}
+.res td.bar span{display:block;height:6px;border-radius:3px;min-width:3px}
+.res .key{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:middle;margin-right:10px;position:relative;top:-1px}
 .res .muted{color:var(--sub)}
 .calc{font-size:12px;color:var(--mute);white-space:nowrap}
 
 /* グラフ */
-.gtools{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
-.gtools .grp{display:inline-flex;align-items:center;gap:8px}
-.gtools .grp>span{font-size:13px;color:var(--sub)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--tint)}
-.seg button{border:none;background:transparent;border-radius:6px;padding:5px 12px;font-size:13px}
-.seg button.on{background:var(--ink);color:#fff}
+.gtools{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.gtools .grp{display:inline-flex;align-items:center;gap:10px}
+.gtools .grp>span{font-size:13px;color:var(--sub);font-weight:600}
+.seg{display:inline-flex;background:var(--fill);border-radius:9px;padding:2px}
+.seg button{background:transparent;border-radius:7px;padding:5px 13px;font-size:13px;color:var(--text)}
+.seg button:hover{background:transparent}
+.seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
 #chart{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin:0 0 6px;color:var(--sub)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;margin:0 0 8px;color:var(--sub)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{display:inline-block;width:18px;height:3px;border-radius:2px}
-.yearbar{display:flex;gap:14px;align-items:center;margin-top:12px;padding:10px 14px;background:var(--tint);border:1px solid var(--line2);border-radius:8px}
-.yearbar .note{white-space:nowrap}
-.yearbar input{flex:1;accent-color:var(--ink);height:28px}
-.yearbar b{min-width:4.5em;text-align:right;font:700 20px var(--num);color:var(--ink)}
-.readout{width:100%;margin-top:10px;font-variant-numeric:tabular-nums}
-.readout th{font-size:13px;color:var(--sub);border-bottom:2px solid var(--ink);text-align:right}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px}
+.yearbar{display:flex;gap:14px;align-items:center;margin-top:16px}
+.yearbar .note{white-space:nowrap;font-weight:600}
+.yearbar input{flex:1;accent-color:var(--accent);height:28px}
+.yearbar b{min-width:4.5em;text-align:right;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.readout{width:100%;margin-top:14px;font-variant-numeric:tabular-nums}
+.readout th{font-size:12px;color:var(--sub);font-weight:600;border-bottom:1px solid var(--sep);text-align:right;padding-top:0}
 .readout th:first-child{text-align:left}
-.readout td{text-align:right;white-space:nowrap;border-bottom:1px solid var(--line2);font-family:var(--num)}
-.readout td:first-child{text-align:left;font-family:inherit}
+.readout td{text-align:right;white-space:nowrap;border-bottom:1px solid var(--sep)}
+.readout tr:last-child td{border-bottom:none}
+.readout td:first-child{text-align:left}
 .readout tr.done td{background:var(--hl)}
-.readout tr.done td:last-child{color:var(--hl-ink);font-weight:700}
+.readout tr.done td:first-child{border-radius:var(--r) 0 0 var(--r)}
+.readout tr.done td:last-child{border-radius:0 var(--r) var(--r) 0;color:var(--hl-ink);font-weight:700}
 
 /* 残高表 */
-.tablewrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
-.bal{font-variant-numeric:tabular-nums;font-size:14px;width:100%;font-family:var(--num)}
-.bal th,.bal td{border-bottom:1px solid var(--line2);white-space:nowrap;padding:6px 12px}
-.bal thead th{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;font-weight:700;font-family:"BIZ UDPGothic",sans-serif;font-size:13px}
-.bal th:first-child,.bal td:first-child{position:sticky;left:0;z-index:1;background:var(--tint);text-align:center;color:var(--sub);border-right:1px solid var(--line)}
-.bal thead th:first-child{z-index:3;background:var(--ink);color:#fff}
-.bal tbody tr:nth-child(even) td{background:#fbfaf7}
-.bal tbody tr:nth-child(even) td:first-child{background:var(--tint)}
+.tablewrap{overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch;margin:0 -8px}
+.bal{font-variant-numeric:tabular-nums;font-size:14px;width:100%}
+.bal th,.bal td{border-bottom:1px solid var(--sep);white-space:nowrap;padding:8px 12px}
+.bal thead th{position:sticky;top:0;z-index:2;background:var(--bg);color:var(--sub);font-weight:600;font-size:12px;text-align:right;box-shadow:inset 0 -1px 0 var(--sep)}
+.bal th:first-child,.bal td:first-child{position:sticky;left:0;z-index:1;background:var(--bg);text-align:left;color:var(--sub);font-weight:600}
+.bal thead th:first-child{z-index:3}
 .bal td{text-align:right}
-.bal td.first,.bal tbody tr:nth-child(even) td.first{background:var(--hl);font-weight:700;color:var(--hl-ink)}
+.bal td.first{background:var(--hl);font-weight:800;color:var(--hl-ink);border-radius:6px}
 .bal td.dbl{color:var(--mute)}
-.bal tr.cur td{box-shadow:inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink)}
-.bal tbody tr:hover td{background:#f1efe8}
+.bal tr.cur td{background:var(--fill2)}
+.bal tr.cur td.first{background:var(--hl)}
+.bal tbody tr:hover td{background:var(--fill2)}
+.bal tbody tr:hover td.first{background:var(--hl)}
 
-details{border:1px solid var(--line2);border-radius:8px;padding:10px 16px;margin-top:14px;background:var(--tint)}
-details summary{cursor:pointer;font-weight:700;color:var(--ink)}
-details[open]{background:#fff}
+details{margin-top:18px}
+details summary{cursor:pointer;font-weight:700;color:var(--accent);list-style:none;display:inline-flex;align-items:center;gap:6px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
+details[open] summary::before{transform:rotate(45deg)}
+.steps{padding:6px 0 0 16px}
 .math{font-family:"Times New Roman",serif;font-size:19px}
 .math i{font-style:italic}
 .steps p{margin:6px 0}
-#tblNote{margin:10px 0 0}
-footer{max-width:1080px;margin:0 auto;padding:20px 20px 40px;font-size:12px;color:var(--sub)}
+#tblNote{margin:12px 0 0}
+footer{max-width:960px;margin:0 auto;padding:28px 24px 48px;font-size:12px;color:var(--mute);border-top:1px solid var(--sep)}
 
 @media (max-width:760px){
-  .hero{padding:20px 0 18px}
-  .hero .in,.wrap{padding-left:14px;padding-right:14px}
-  h1{font-size:22px}
-  .lead{font-size:14px}
-  .card{padding:16px 14px 18px;margin-top:14px}
-  h2{font-size:18px}
-  h2 small{padding-left:0}
-  .inputs{grid-template-columns:1fr;gap:4px}
-  .inputs .lbl{padding-top:8px}
-  .rates{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .page{padding:0 16px 48px}
+  footer{padding:24px 16px 40px}
+  .hero{padding:28px 0 4px}
+  h1{font-size:28px}
+  .lead{font-size:15px}
+  section{padding-top:32px}
+  section + section{margin-top:32px}
+  h2{font-size:22px}
+  .inputs{grid-template-columns:1fr;gap:6px}
+  .inputs .lbl{padding-top:6px}
+  .rates{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .res .calc,.res td.bar,.res th.bar{display:none}
-  .res td.big{font-size:22px}
+  .res td.big{font-size:21px}
   .res{font-size:15px}
-  .res thead th{font-size:12px}
-  th,td{padding:7px 6px}
-  .yearbar{padding:8px 10px;gap:10px}
+  th,td{padding:10px 6px}
+  .tablewrap{margin:0 -16px}
+  .bal th:first-child,.bal td:first-child{padding-left:16px}
 }
 @media print{
-  body{background:#fff}
   .actions,.gtools,.yearbar,.presets,details,.help,.first{display:none}
-  .hero{background:#fff;color:#000}
   .tablewrap{max-height:none;overflow:visible}
 }
 </style>
 </head>
 <body>
-<header class="hero"><div class="in">
-  <p class="kicker"><b>数学Ⅱ</b>　指数関数・対数関数のシミュレーション</p>
+<div class="page">
+<header class="hero">
+  <p class="kicker">数学Ⅱ　指数関数・対数関数</p>
   <h1>お金が2倍になるまで何年かかる？</h1>
   <p class="lead">元金と年利（1年あたりの利息の割合）を入れると、複利で増やしたときに元金の2倍になるまでの年数を計算します。</p>
   <nav class="help">
     <a href="guide.html">使い方</a>
-    <a href="words.html">ことばの説明（元金・年利・複利など）</a>
+    <a href="words.html">ことばの説明</a>
   </nav>
-</div></header>
-<div class="wrap">
+</header>
   <div class="first" id="first" hidden>
     <p><b>はじめて使う方へ</b>　最初に「使い方」を読むと、すぐに使えるようになります（3分ほど）。</p>
-    <p><a href="guide.html">使い方を読む</a>　<button id="firstClose">閉じる</button></p>
+    <p><a href="guide.html">使い方を読む</a><button id="firstClose" class="textbtn" style="color:var(--sub)">閉じる</button></p>
   </div>
 
-  <section class="card">
-  <h2 id="s1"><span class="no">1</span>条件を入れる<small>黄色の欄を書きかえると、すぐに計算し直します</small></h2>
+  <section>
+  <h2 id="s1"><span class="no">手順 1</span>条件を入れる<small>黄色の欄を書きかえると、すぐに計算し直します</small></h2>
   <div class="inputs">
     <div class="lbl">元金</div>
     <div>
@@ -205,8 +213,8 @@ footer{max-width:1080px;margin:0 auto;padding:20px 20px 40px;font-size:12px;colo
   </div>
 
   </section>
-<section class="card">
-  <h2 id="s2"><span class="no">2</span>2倍になるまでの年数</h2>
+<section>
+  <h2 id="s2"><span class="no">手順 2</span>2倍になるまでの年数</h2>
   <table class="res">
     <thead><tr><th>年利</th><th>計算した年数<br><span class="note">log<sub>10</sub>2 ÷ log<sub>10</sub>(1+年利)</span></th><th>2倍をこえる年<br><span class="note">（切り上げ）</span></th><th class="bar"></th><th>72の法則<br><span class="note">72 ÷ 年利(%)</span></th></tr></thead>
     <tbody id="resBody"></tbody>
@@ -226,8 +234,8 @@ footer{max-width:1080px;margin:0 auto;padding:20px 20px 40px;font-size:12px;colo
   </details>
 
   </section>
-<section class="card">
-  <h2 id="s3"><span class="no">3</span>グラフで比べる</h2>
+<section>
+  <h2 id="s3"><span class="no">手順 3</span>グラフで比べる</h2>
   <div class="gtools">
     <div class="grp"><span>横軸</span><span class="seg"><button data-x="20">20年</button><button data-x="50">50年</button><button data-x="100">100年</button><button data-x="150">150年</button></span></div>
     <div class="grp"><span>縦軸</span><span class="seg"><button data-y="4">元金の4倍まで</button><button data-y="0">全体</button></span></div>
@@ -239,8 +247,8 @@ footer{max-width:1080px;margin:0 auto;padding:20px 20px 40px;font-size:12px;colo
   <table class="readout"><thead><tr><th>年利</th><th id="roHead">10年後の金額</th><th>元金の何倍か</th></tr></thead><tbody id="roBody"></tbody></table>
 
   </section>
-<section class="card">
-  <h2 id="s4"><span class="no">4</span>毎年の金額の表<small>色がついているのが、はじめて2倍をこえた年</small></h2>
+<section>
+  <h2 id="s4"><span class="no">手順 4</span>毎年の金額の表<small>色がついているのが、はじめて2倍をこえた年</small></h2>
   <div class="tablewrap" id="tw"><table class="bal"><thead id="balHead"></thead><tbody id="balBody"></tbody></table></div>
 
   <p class="note" id="tblNote"></p>
@@ -356,20 +364,20 @@ function renderChart(){
   // 目盛り
   const ys = niceStep(Y1, G.W<600?5:6);
   for (let v=0; v<=Y1+1e-6; v+=ys){
-    s += `<line x1="${G.L}" x2="${G.R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ebe8e1"/>`;
-    s += `<text x="${G.L-8}" y="${Y(v)+5}" text-anchor="end" font-size="${FS}" fill="#5d6675">${man(v)}${v?"円":""}</text>`;
+    s += `<line x1="${G.L}" x2="${G.R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(28,29,32,.07)"/>`;
+    s += `<text x="${G.L-8}" y="${Y(v)+5}" text-anchor="end" font-size="${FS}" fill="#6b6f76">${man(v)}${v?"円":""}</text>`;
   }
   const xs = G.W<600 ? (xr<=20?5:xr<=50?10:xr<=100?20:30) : (xr<=20?2:xr<=50?5:xr<=100?10:15);
   for (let n=0;n<=xr;n+=xs){
-    s += `<line x1="${X(n)}" x2="${X(n)}" y1="${G.T}" y2="${G.B}" stroke="#ebe8e1"/>`;
-    s += `<text x="${X(n)}" y="${G.B+FS+7}" text-anchor="middle" font-size="${FS}" fill="#5d6675">${n}</text>`;
+    s += `<line x1="${X(n)}" x2="${X(n)}" y1="${G.T}" y2="${G.B}" stroke="rgba(28,29,32,.07)"/>`;
+    s += `<text x="${X(n)}" y="${G.B+FS+7}" text-anchor="middle" font-size="${FS}" fill="#6b6f76">${n}</text>`;
   }
-  s += `<text x="${(G.L+G.R)/2}" y="${G.B+2*FS+14}" text-anchor="middle" font-size="${FS}" fill="#5d6675">年数（年）</text>`;
-  s += `<line x1="${G.L}" x2="${G.R}" y1="${G.B}" y2="${G.B}" stroke="#16243a" stroke-width="1.5"/><line x1="${G.L}" x2="${G.L}" y1="${G.T}" y2="${G.B}" stroke="#16243a" stroke-width="1.5"/>`;
+  s += `<text x="${(G.L+G.R)/2}" y="${G.B+2*FS+14}" text-anchor="middle" font-size="${FS}" fill="#6b6f76">年数（年）</text>`;
+  s += `<line x1="${G.L}" x2="${G.R}" y1="${G.B}" y2="${G.B}" stroke="#1c1d20" stroke-width="1.5"/><line x1="${G.L}" x2="${G.L}" y1="${G.T}" y2="${G.B}" stroke="#1c1d20" stroke-width="1.5"/>`;
   // 2倍ライン
   if (2*st.p <= Y1){
-    s += `<line x1="${G.L}" x2="${G.R}" y1="${Y(2*st.p)}" y2="${Y(2*st.p)}" stroke="#16243a" stroke-width="1.6" stroke-dasharray="7 5"/>`;
-    s += `<text x="${G.R-4}" y="${Y(2*st.p)+FS+6}" text-anchor="end" font-size="${FS}" font-weight="700" fill="#16243a" stroke="#fff" stroke-width="4" paint-order="stroke">2倍（${man(2*st.p)}円）</text>`;
+    s += `<line x1="${G.L}" x2="${G.R}" y1="${Y(2*st.p)}" y2="${Y(2*st.p)}" stroke="#1c1d20" stroke-width="1.6" stroke-dasharray="7 5"/>`;
+    s += `<text x="${G.R-4}" y="${Y(2*st.p)+FS+6}" text-anchor="end" font-size="${FS}" font-weight="700" fill="#1c1d20" stroke="#fff" stroke-width="4" paint-order="stroke">2倍（${man(2*st.p)}円）</text>`;
   }
   // 曲線
   s += `<clipPath id="cp"><rect x="${G.L}" y="${G.T-2}" width="${G.R-G.L+2}" height="${G.B-G.T+2}"/></clipPath><g clip-path="url(#cp)">`;
@@ -384,15 +392,15 @@ function renderChart(){
   // 線の右端に年利を書く（重ならないように少しずらす）
   const ends = st.r.map((r,i)=>({i, r, y: Y(bal(r,xr))})).filter(o=>o.y>=G.T && o.y<=G.B).sort((a,b)=>a.y-b.y);
   for (let k=1;k<ends.length;k++) if (ends[k].y-ends[k-1].y < FS+1) ends[k].y = ends[k-1].y + FS + 1;
-  ends.forEach(o=>{ s += `<text x="${G.R+6}" y="${o.y+FS*0.35}" font-size="${FS-1}" font-weight="700" fill="${COLS[o.i]}" font-family="Inter,sans-serif">${pct(o.r)}</text>`; });
+  ends.forEach(o=>{ s += `<text x="${G.R+6}" y="${o.y+FS*0.35}" font-size="${FS-1}" font-weight="700" fill="${COLS[o.i]}" >${pct(o.r)}</text>`; });
   // 読み取り線
   if (year<=xr){
-    s += `<line x1="${X(year)}" x2="${X(year)}" y1="${G.T}" y2="${G.B}" stroke="#16243a" stroke-width="1" stroke-dasharray="3 3"/>`;
+    s += `<line x1="${X(year)}" x2="${X(year)}" y1="${G.T}" y2="${G.B}" stroke="#1c1d20" stroke-width="1" stroke-dasharray="3 3"/>`;
     st.r.forEach((r,i)=>{ const v=bal(r,year); if (v<=Y1) s += `<circle cx="${X(year)}" cy="${Y(v)}" r="5" fill="${COLS[i]}"/>`; });
-    s += `<text x="${Math.min(X(year)+6, G.R-60)}" y="${G.T+FS+2}" font-size="${FS}" font-weight="700" fill="#16243a">${year}年後</text>`;
+    s += `<text x="${Math.min(X(year)+6, G.R-60)}" y="${G.T+FS+2}" font-size="${FS}" font-weight="700" fill="#1c1d20">${year}年後</text>`;
   }
   svg.innerHTML = s;
-  $('legend').innerHTML = st.r.map((r,i)=>`<span><i style="background:${COLS[i]}"></i>年利 ${pct(r)}</span>`).join('') + `<span><i style="background:repeating-linear-gradient(90deg,#16243a 0 6px,transparent 6px 10px)"></i>元金の2倍</span>`;
+  $('legend').innerHTML = st.r.map((r,i)=>`<span><i style="background:${COLS[i]}"></i>年利 ${pct(r)}</span>`).join('') + `<span><i style="background:repeating-linear-gradient(90deg,#1c1d20 0 6px,transparent 6px 10px)"></i>元金の2倍</span>`;
 }
 function setYearFromPointer(ev){
   const svg=$('chart'), rect=svg.getBoundingClientRect();
