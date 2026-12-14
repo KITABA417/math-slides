@@ -24,6 +24,10 @@ body{margin:0;background:var(--bg);color:var(--text);
   font-size:16px;line-height:1.6}
 .wrap{max-width:1080px;margin:0 auto;padding:16px 16px 48px}
 h1{font-size:22px;margin:4px 0 2px;font-weight:700}
+.help{display:flex;gap:8px 20px;flex-wrap:wrap;margin:-6px 0 12px;font-size:15px}
+.help a,.first a{color:var(--accent);font-weight:700}
+.first{border:1px solid var(--text);padding:8px 12px;margin:0 0 12px}
+.first p{margin:4px 0}
 .lead{color:var(--sub);margin:0 0 16px;font-size:14px}
 h2{font-size:18px;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--text)}
 h2 small{font-weight:400;font-size:13px;color:var(--sub);margin-left:8px}
@@ -56,6 +60,7 @@ button.on{background:var(--text);color:#fff;border-color:var(--text)}
 .res{width:100%;font-variant-numeric:tabular-nums}
 .res td{text-align:right}
 .res td:first-child,.res th{text-align:center}
+.res td:first-child{white-space:nowrap}
 .res td.big{font-size:20px;font-weight:700}
 .res .key{display:inline-block;width:14px;height:4px;vertical-align:middle;margin-right:5px}
 .calc{font-size:13px;color:var(--sub);white-space:nowrap}
@@ -115,8 +120,16 @@ footer{margin-top:36px;font-size:12px;color:var(--sub);border-top:1px solid var(
 <div class="wrap">
   <h1>お金が2倍になるまで何年かかる？</h1>
   <p class="lead">元金と年利（1年あたりの利息の割合）を入れると、複利で増やしたときに元金の2倍になるまでの年数を計算します。</p>
+  <nav class="help">
+    <a href="guide.html">使い方</a>
+    <a href="words.html">ことばの説明（元金・年利・複利など）</a>
+  </nav>
+  <div class="first" id="first" hidden>
+    <p><b>はじめて使う方へ</b>　最初に「使い方」を読むと、すぐに使えるようになります（3分ほど）。</p>
+    <p><a href="guide.html">使い方を読む</a>　<button id="firstClose">閉じる</button></p>
+  </div>
 
-  <h2>1. 条件を入れる<small>黄色の欄を書きかえると、すぐに計算し直します</small></h2>
+  <h2 id="s1">1. 条件を入れる<small>黄色の欄を書きかえると、すぐに計算し直します</small></h2>
   <div class="inputs">
     <div class="lbl">元金</div>
     <div>
@@ -136,7 +149,7 @@ footer{margin-top:36px;font-size:12px;color:var(--sub);border-top:1px solid var(
     </div>
   </div>
 
-  <h2>2. 2倍になるまでの年数</h2>
+  <h2 id="s2">2. 2倍になるまでの年数</h2>
   <table class="res">
     <thead><tr><th>年利</th><th>計算した年数<br><span class="note">log<sub>10</sub>2 ÷ log<sub>10</sub>(1+年利)</span></th><th>2倍をこえる年<br><span class="note">（切り上げ）</span></th><th>72の法則<br><span class="note">72 ÷ 年利(%)</span></th></tr></thead>
     <tbody id="resBody"></tbody>
@@ -155,7 +168,7 @@ footer{margin-top:36px;font-size:12px;color:var(--sub);border-top:1px solid var(
     </div>
   </details>
 
-  <h2>3. グラフで比べる</h2>
+  <h2 id="s3">3. グラフで比べる</h2>
   <div class="gtools">
     <div class="grp"><span>横軸</span><button data-x="20">20年</button><button data-x="50">50年</button><button data-x="100">100年</button><button data-x="150">150年</button></div>
     <div class="grp"><span>縦軸</span><button data-y="4">元金の4倍まで</button><button data-y="0">全体</button></div>
@@ -166,7 +179,7 @@ footer{margin-top:36px;font-size:12px;color:var(--sub);border-top:1px solid var(
   <p class="note" style="margin:2px 0 0">グラフをタップ（クリック）するか、つまみを動かすと、その年の金額を下に表示します。色がついている行は2倍以上になった年利です。</p>
   <table class="readout"><thead><tr><th>年利</th><th id="roHead">10年後の金額</th><th>元金の何倍か</th></tr></thead><tbody id="roBody"></tbody></table>
 
-  <h2>4. 毎年の金額の表<small>色がついているのが、はじめて2倍をこえた年</small></h2>
+  <h2 id="s4">4. 毎年の金額の表<small>色がついているのが、はじめて2倍をこえた年</small></h2>
   <div class="tablewrap" id="tw"><table class="bal"><thead id="balHead"></thead><tbody id="balBody"></tbody></table></div>
 
   <p class="note" id="tblNote"></p>
@@ -364,6 +377,9 @@ $('balBody').addEventListener('click',e=>{ const tr=e.target.closest('tr'); if (
 function render(){ renderRes(); renderChart(); renderReadout(); renderTable(); }
 
 buildInputs(); syncBtns(); render();
+try{ if (!localStorage.getItem('baizoSeen')) $('first').hidden = false; }catch(e){}
+$('firstClose').onclick = ()=>{ $('first').hidden = true; try{ localStorage.setItem('baizoSeen','1'); }catch(e){} };
+document.querySelector('#first a').addEventListener('click',()=>{ try{ localStorage.setItem('baizoSeen','1'); }catch(e){} });
 if ('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
