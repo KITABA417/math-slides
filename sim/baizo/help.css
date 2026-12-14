@@ -1,0 +1,37 @@
+:root{--text:#1a1a1a;--sub:#555;--line:#c8c8c8;--line2:#e4e4e4;--bg2:#f5f5f5;--hl:#fde3c8;--accent:#1f4e9c;--red:#c62828}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;font-size:17px;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 56px}
+.top{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:15px;padding-bottom:8px;border-bottom:1px solid var(--line2)}
+a{color:var(--accent)}
+.top a{font-weight:700}
+.top a.cur{color:var(--text);text-decoration:none}
+h1{font-size:23px;margin:18px 0 4px;line-height:1.5}
+.lead{color:var(--sub);margin:0 0 8px;font-size:15px}
+h2{font-size:19px;margin:34px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--text);line-height:1.5}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:8px 0}
+.toc{border:1px solid var(--line);padding:8px 14px;margin:14px 0;font-size:15px}
+.toc ol{margin:4px 0;padding-left:1.4em}
+.shot{display:block;max-width:390px;width:100%;border:1px solid var(--line);margin:10px 0}
+ol.marks{list-style:none;padding:0;margin:8px 0}
+ol.marks li{position:relative;padding-left:36px;margin:8px 0}
+ol.marks li b.n{position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;line-height:1}
+.box{border:1px solid var(--text);padding:8px 14px;margin:12px 0}
+.box p{margin:4px 0}
+.small{font-size:14px;color:var(--sub)}
+table{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border:1px solid var(--line);padding:5px 10px;text-align:right}
+th{background:var(--bg2);text-align:center}
+td.hl{background:var(--hl);font-weight:700}
+.math{font-family:"Times New Roman",serif;font-size:19px;white-space:nowrap}
+.math i{font-style:italic}
+.ctr{text-align:center}
+.yomi{font-size:13px;color:var(--sub);font-weight:400;margin-left:6px}
+dl{margin:8px 0}
+dt{font-weight:700;margin-top:10px}
+dd{margin:2px 0 0 1em}
+.go{display:inline-block;margin:18px 0 0;padding:8px 18px;border:2px solid var(--text);color:var(--text);font-weight:700;text-decoration:none}
+footer{margin-top:40px;font-size:12px;color:var(--sub);border-top:1px solid var(--line2);padding-top:8px}
+@media (max-width:600px){body{font-size:16px}h1{font-size:20px}.wrap{padding:12px 14px 48px}}

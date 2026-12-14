@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ことばの説明｜お金が2倍になるまでの年数</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="./">アプリを開く</a><a href="guide.html">使い方</a><a href="words.html" class="cur">ことばの説明</a></nav>
+
+  <h1>ことばの説明</h1>
+  <p class="lead">アプリに出てくることばの意味を、身近な例でまとめました。上から順に読むと、つながりが分かるようになっています。</p>
+
+  <div class="toc"><ol>
+    <li><a href="#gankin">元金</a></li>
+    <li><a href="#risoku">利息</a></li>
+    <li><a href="#ritsu">利率・年利</a></li>
+    <li><a href="#kinri">金利と年利のちがい</a></li>
+    <li><a href="#fukuri">単利と複利</a></li>
+    <li><a href="#nensu">2倍になるまでの年数の求め方</a></li>
+    <li><a href="#r72">72の法則</a></li>
+    <li><a href="#log">常用対数（log）</a></li>
+    <li><a href="#chui">実際のお金で考えるときの注意</a></li>
+    <li><a href="#q">ためしてみようの答え</a></li>
+  </ol></div>
+
+  <h2 id="gankin">元金<span class="yomi">がんきん</span></h2>
+  <p><b>はじめに預けたり、貸したり、借りたりするお金</b>のことです。「もときん」と読むこともあります。</p>
+  <p>例：銀行に100万円を預けたら、元金は100万円です。</p>
+  <p class="small">アプリでは「1. 条件を入れる」の元金の欄に入れます。</p>
+
+  <h2 id="risoku">利息<span class="yomi">りそく</span></h2>
+  <p>お金を預けたり貸したりした人が、<b>お礼として受け取るお金</b>です。反対に、お金を借りた人は利息を<b>払う</b>側になります。「利子」ともいいます。</p>
+  <p>例：100万円を預けて、1年後に3万円が加わったら、その3万円が利息です。</p>
+
+  <h2 id="ritsu">利率・年利<span class="yomi">りりつ・ねんり</span></h2>
+  <p><b>利率</b>は、元金に対して利息がどれだけつくかを<b>割合（%）</b>で表したものです。</p>
+  <p><b>年利</b>は、<b>1年あたり</b>の利率です。</p>
+  <div class="box">
+    <p>例：元金100万円、年利3% のとき、1年でつく利息は</p>
+    <p class="ctr">100万円 × 0.03 ＝ 3万円</p>
+  </div>
+  <p>「%」を計算に使うときは、100でわった小数にします（3% → 0.03、0.5% → 0.005）。</p>
+
+  <h2 id="kinri">金利と年利のちがい</h2>
+  <p><b>金利</b>は、お金を貸し借りするときの<b>利息の割合をまとめて呼ぶことば</b>です。「金利が上がった」「住宅ローンの金利」のように、広い意味で使われます。</p>
+  <p><b>年利</b>は、その割合を<b>「1年あたり」と期間を決めて表したもの</b>です。金利の表し方の1つで、ほかに「月利（1か月あたり）」「日歩（1日あたり）」などがあります。</p>
+  <table>
+    <tr><th>ことば</th><th>意味</th><th>使い方の例</th></tr>
+    <tr><td style="text-align:left">金利</td><td style="text-align:left">利息の割合の総称</td><td style="text-align:left">「金利が上がる」</td></tr>
+    <tr><td style="text-align:left">年利</td><td style="text-align:left">1年あたりの利率</td><td style="text-align:left">「年利3%」</td></tr>
+    <tr><td style="text-align:left">月利</td><td style="text-align:left">1か月あたりの利率</td><td style="text-align:left">「月利1%」</td></tr>
+  </table>
+  <p>銀行の預金やローンの金利は、ふつう年利で表されています。そのため、ニュースなどで「金利○%」と言うときは、多くの場合「年利○%」のことです。このアプリの年利も、1年ごとに利息がつく考え方で計算しています。</p>
+
+  <h2 id="fukuri">単利と複利<span class="yomi">たんり・ふくり</span></h2>
+  <p>利息のつけ方には2種類あります。</p>
+  <dl>
+    <dt>単利</dt><dd><b>元金にだけ</b>利息がつきます。毎年同じ額ずつ増えます。</dd>
+    <dt>複利</dt><dd>ついた利息を元金に加え、<b>利息にも利息がつきます</b>。増える額が年々大きくなります。</dd>
+  </dl>
+  <p>元金100万円、年利10% でくらべると、次のようになります。</p>
+  <table>
+    <tr><th>年後</th><th>単利</th><th>複利</th></tr>
+    <tr><td>0</td><td>100万円</td><td>100万円</td></tr>
+    <tr><td>1</td><td>110万円</td><td>110万円</td></tr>
+    <tr><td>2</td><td>120万円</td><td>121万円</td></tr>
+    <tr><td>3</td><td>130万円</td><td>133.1万円</td></tr>
+    <tr><td>5</td><td>150万円</td><td>161.051万円</td></tr>
+    <tr><td>8</td><td>180万円</td><td class="hl">約214.4万円</td></tr>
+    <tr><td>10</td><td class="hl">200万円</td><td>約259.4万円</td></tr>
+  </table>
+  <p>色をつけたのが、はじめて2倍（200万円）になった年です。単利では10年かかりますが、複利では8年で2倍をこえます。複利では、1年ごとに金額が<b>1.1倍</b>ずつになっていくので、<span class="math">100 × 1.1<sup><i>n</i></sup></span> 万円と表せます。これは数学Ⅱで学ぶ<b>指数関数</b>です。</p>
+  <p><b>このアプリは複利で計算しています。</b></p>
+
+  <h2 id="nensu">2倍になるまでの年数の求め方</h2>
+  <p>元金を <span class="math"><i>A</i></span> 円、年利を <span class="math"><i>r</i></span>（3% なら 0.03）とすると、複利で <span class="math"><i>n</i></span> 年後の金額は</p>
+  <p class="ctr"><span class="math"><i>A</i>(1 + <i>r</i>)<sup><i>n</i></sup></span> 円</p>
+  <p>です。これが元金の2倍 <span class="math">2<i>A</i></span> になるのは</p>
+  <p class="ctr"><span class="math">(1 + <i>r</i>)<sup><i>n</i></sup> = 2</span></p>
+  <p>のときです（両辺を <span class="math"><i>A</i></span> でわりました。だから<b>元金がいくらでも年数は同じ</b>です）。両辺の常用対数をとると</p>
+  <p class="ctr"><span class="math"><i>n</i> = log<sub>10</sub>2 ÷ log<sub>10</sub>(1 + <i>r</i>)</span></p>
+  <div class="box">
+    <p>例：年利3.4% のとき</p>
+    <p class="ctr"><span class="math"><i>n</i> = 0.30103 ÷ 0.014521… ≒ 20.73</span></p>
+    <p>利息は1年ごとにつくので、20年後ではまだ2倍に届かず、<b>21年後</b>にはじめて2倍をこえます（切り上げ）。</p>
+  </div>
+
+  <h2 id="r72">72の法則</h2>
+  <p>「<b>72 ÷ 年利(%)</b>」で、お金が2倍になるまでの<b>おおよその年数</b>が分かるという目安です。電卓がなくても暗算で見当をつけられるので、お金の世界でよく使われます。</p>
+  <div class="box">
+    <p>例：年利6% → 72 ÷ 6 ＝ 12年（式で計算すると 11.9年）</p>
+  </div>
+  <p>年利が数%〜10%くらいのときによく合います。年利がとても小さいときや大きいときは、少しずれます。アプリの表で、式の答えとくらべてみましょう。</p>
+
+  <h2 id="log">常用対数（log）<span class="yomi">じょうようたいすう</span></h2>
+  <p><span class="math">log<sub>10</sub><i>x</i></span> は、「<b>10を何乗すると <span class="math"><i>x</i></span> になるか</b>」を表す数です。10を底とする対数を<b>常用対数</b>といいます。</p>
+  <table>
+    <tr><th>式</th><th>意味</th><th>値</th></tr>
+    <tr><td style="text-align:left"><span class="math">log<sub>10</sub>100</span></td><td style="text-align:left">10を何乗すると100？</td><td>2</td></tr>
+    <tr><td style="text-align:left"><span class="math">log<sub>10</sub>2</span></td><td style="text-align:left">10を何乗すると2？</td><td>0.30103…</td></tr>
+  </table>
+  <p>「何乗すれば2倍になるか」という、<b>指数（右上の小さい数）を求める</b>ときに対数を使います。くわしくは数学Ⅱの「指数関数と対数関数」で学びます。保護者の方は、この部分は読み飛ばしても大丈夫です。</p>
+
+  <h2 id="chui">実際のお金で考えるときの注意</h2>
+  <ul>
+    <li><b>税金</b>：預金の利息には、ふつう約20%（20.315%）の税金がかかり、その分を引いた額が受け取る利息になります。このアプリでは税金を考えていません。</li>
+    <li><b>金利は変わる</b>：預金の金利は、世の中の状況によって変わります。同じ年利がずっと続くとは限りません。</li>
+    <li><b>投資は約束ではない</b>：株や投資信託などの「年利○%」は、過去の平均や予想であることが多く、毎年その割合で増える約束ではありません。減る年もあります。</li>
+    <li><b>借金も複利で増える</b>：お金を借りたときも同じ計算です。年利15%の借金を返さずにいると、約5年で2倍になります。</li>
+  </ul>
+
+  <h2 id="q">ためしてみようの答え</h2>
+  <ol>
+    <li>元金を変えても、2倍になる年数は<b>変わりません</b>（上の式で <span class="math"><i>A</i></span> が消えるため）。</li>
+    <li>年利を2倍にすると、年数は<b>およそ半分</b>になります（3% → 24年、6% → 12年）。72の法則で考えると分かりやすいです。</li>
+    <li>72の法則は、年利が<b>数%〜10%くらい</b>のときによく合います。50%では式の答えが1.71年、72の法則では1.44年となり、ずれが大きくなります。</li>
+    <li>年利15%では、<b>5年</b>で2倍をこえます（72 ÷ 15 ＝ 4.8年）。</li>
+  </ol>
+
+  <a class="go" href="./">アプリを開く</a>
+  <footer>このページはアプリ「お金が2倍になるまでの年数」の説明です。</footer>
+</div>
+</body>
+</html>
